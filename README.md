@@ -1,3 +1,21 @@
+## What this fork adds
+
+`main` follows upstream [`feat/2.4.0`](https://github.com/inforcqb/susfs4ksu-for-lkm/tree/feat/2.4.0). Its code is the same as upstream; only this section is different.
+
+**Only in this fork**, on the branch [`feat/sus-unix-abstract`](https://github.com/ymuuuu/susfs4ksu-for-lkm/tree/feat/sus-unix-abstract), not in `main` yet:
+
+- `sus_unix`: hides abstract unix sockets from apps, such as adbd's `@jdwp-control`, which detectors connect to as proof that ADB is running. Names are managed through `/proc/susfs_unix`.
+- Packaging: `provenance.json` names the repository that built the ZIP, and the module lists ymuuuu as an author.
+
+**Written here, now part of upstream:**
+
+- `create_gate`: returns `EEXIST` when the last path component is not a name ([PR 171](https://github.com/inforcqb/susfs4ksu-for-lkm/pull/171)).
+- `susfs_fp`: requires a landing pad only when the current table entry has one ([PR 205](https://github.com/inforcqb/susfs4ksu-for-lkm/pull/205)).
+
+**Separate repository:** the x86_64 port is [susfs4ksu-lkm-x64](https://github.com/ymuuuu/susfs4ksu-lkm-x64).
+
+---
+
 [English](README.en.md) 
 
 [x64设备兼容](https://github.com/ymuuuu/susfs4ksu-lkm-x64)
